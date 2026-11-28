@@ -45,6 +45,9 @@ public class WanderCursor : MonoBehaviour
 
     IEnumerator Run()
     {
+        // 이미 찾은 뒤에 다시 시작되면(이어하기·방 옮기기로 뒷방에서 시작) 조용히 화면 위에 둔다.
+        // 2026-11-28: 이때도 더블클릭을 해서 가라앉은 도시·천사 방·마지막 수영장에서 클릭 소리가 들렸다.
+        if (Found()) { transform.position = clickPoint; yield break; }
         int i = 0, moves = 0;
         while (gaze == null || !gaze.Found)
         {

@@ -1495,7 +1495,7 @@ MonoBehaviour:
   fader: {fileID: 304}
   player: {fileID: 132}
   line: Where... am I?
-  voice: {fileID: 0}
+  voice: {fileID: 8300000, guid: 7a35d7b7a734213448514ec83203d914, type: 3}
   blackHold: 1
   dissolveTime: 3.5
   lineDelay: 0.8
@@ -25558,6 +25558,7 @@ MonoBehaviour:
   surface: 1
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &110407175
@@ -72741,6 +72742,7 @@ MonoBehaviour:
   surface: 2
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &320932209
@@ -116546,6 +116548,7 @@ MonoBehaviour:
   surface: 0
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &528289596
@@ -201411,6 +201414,7 @@ MonoBehaviour:
   surface: 3
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &875488651
@@ -206977,6 +206981,7 @@ MonoBehaviour:
   surface: 1
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &905166385
@@ -218085,7 +218090,8 @@ MonoBehaviour:
   volume: 0.35
   surface: 0
   silenceWhenRevealed: {fileID: 0}
-  silenceWhenFound: {fileID: 0}
+  silenceWhenFound: {fileID: 968658311}
+  silenceAllZones: 1
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &962140333
@@ -224017,6 +224023,7 @@ MonoBehaviour:
   surface: 0
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 1429854402}
   introMusic: 0
 --- !u!1 &990415413
@@ -231643,6 +231650,7 @@ MonoBehaviour:
   surface: 1
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &1023051878
@@ -252377,6 +252385,7 @@ MonoBehaviour:
   surface: 4
   silenceWhenRevealed: {fileID: 1598165451}
   silenceWhenFound: {fileID: 705149246}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &1118566807
@@ -270242,6 +270251,7 @@ MonoBehaviour:
   surface: 3
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &1195108437
@@ -412079,7 +412089,7 @@ MonoBehaviour:
   staticTime: 0.45
   tvFinalFade: 2.5
   finalLine: It was all a dream...?
-  finalVoice: {fileID: 0}
+  finalVoice: {fileID: 8300000, guid: 2a675f91e24b3064882c6d047234bc0e, type: 3}
   finalLineHold: 3
   returnScene: Scene_MainMenu
   returnDelay: 1.5
@@ -418839,6 +418849,7 @@ MonoBehaviour:
   surface: 0
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 1
 --- !u!1001 &1834909699
@@ -422356,6 +422367,7 @@ MonoBehaviour:
   surface: 1
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &1852511584
@@ -445171,6 +445183,7 @@ MonoBehaviour:
   surface: 2
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &1951587924
@@ -449809,6 +449822,7 @@ MonoBehaviour:
   surface: 1
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &1974417706
@@ -456264,6 +456278,7 @@ MonoBehaviour:
   surface: 0
   silenceWhenRevealed: {fileID: 0}
   silenceWhenFound: {fileID: 0}
+  silenceAllZones: 0
   onlyWhileActive: {fileID: 0}
   introMusic: 0
 --- !u!1 &2001220094

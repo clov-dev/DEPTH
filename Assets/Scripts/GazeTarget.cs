@@ -175,12 +175,21 @@ public class GazeTarget : MonoBehaviour
         return d <= maxDistance && d <= occluderDistance + 0.05f;
     }
 
+    static readonly RaycastHit[] rayHits = new RaycastHit[16];
+
     bool IsGazedAt(Camera c, Bounds b)
     {
         var ray = new Ray(c.transform.position, c.transform.forward);
         float occ = float.PositiveInfinity;
-        if (Physics.Raycast(ray, out var hit, maxDistance, ~0, QueryTriggerInteraction.Ignore) && !hit.collider.transform.IsChildOf(transform))
-            occ = hit.distance;
+        // 물에 떠서 밀리는 튜브·공(FloatPush)은 가리개로 치지 않는다. 2026-11-28: 밀기용 캡슐(1.8m)이 그림보다 커서
+        // 마지막 수영장에서 공이 마네킹 앞으로 밀려 오면 바라봐도 엔딩이 시작되지 않았다.
+        int n = Physics.RaycastNonAlloc(ray, rayHits, maxDistance, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            var col = rayHits[i].collider;
+            if (rayHits[i].distance >= occ || col.transform.IsChildOf(transform) || col.GetComponentInParent<FloatPush>() != null) continue;
+            occ = rayHits[i].distance;
+        }
         return RayReaches(ray, b, maxDistance, occ);
     }
 

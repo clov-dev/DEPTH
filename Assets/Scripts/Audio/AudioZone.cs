@@ -22,6 +22,8 @@ public class AudioZone : MonoBehaviour
     public RevealWhenExplored silenceWhenRevealed;
     [Tooltip("이 이상한 점을 찾으면(기믹이 풀리면) 바로 환경음이 천천히 사라진다. 출구가 열리기를 기다리면 물줄기가 사라진 뒤에도 물방울 소리가 남았다(2026-11-28 QA).")]
     public GazeTarget silenceWhenFound;
+    [Tooltip("참이면 silenceWhenFound를 찾았을 때 이 범위만이 아니라 모든 방의 환경음을 끈다. 숨은 엔딩: 마네킹에게 잡힌 뒤 비디오테이프가 지나온 방을 비출 때 카메라가 그 방들로 옮겨 가며 수영장 물소리 등이 다시 났다(2026-11-28 QA).")]
+    public bool silenceAllZones;
     [Tooltip("이 오브젝트가 켜져 있을 때만 환경음이 난다(가라앉은 도시: 물이 차오르기 시작해야 물소리).")]
     public GameObject onlyWhileActive;
     [Tooltip("새로 시작해 이 범위에 있으면 주제곡을 잠깐 튼다(처음 수영장).")]
@@ -31,8 +33,17 @@ public class AudioZone : MonoBehaviour
 
     /// <summary>지금 환경음을 낼 크기(출구가 열려 멎었으면 0).</summary>
     public float TargetVolume => Gate(volume,
-        (silenceWhenRevealed != null && silenceWhenRevealed.Revealed) || (silenceWhenFound != null && silenceWhenFound.Found),
+        (silenceWhenRevealed != null && silenceWhenRevealed.Revealed) || FoundSilence || AnyGlobalSilence(),
         onlyWhileActive == null || onlyWhileActive.activeInHierarchy);
+
+    bool FoundSilence => silenceWhenFound != null && silenceWhenFound.Found;
+
+    /// <summary>모든 방 환경음을 끄는 범위(silenceAllZones) 중 하나라도 그 대상을 찾았는지.</summary>
+    static bool AnyGlobalSilence()
+    {
+        foreach (var z in all) if (z != null && z.silenceAllZones && z.FoundSilence) return true;
+        return false;
+    }
 
     /// <summary>환경음 크기: 출구가 열려 멎었거나, 켜져야 하는 것이 아직 꺼져 있으면 0.</summary>
     public static float Gate(float volume, bool silenced, bool active) => silenced || !active ? 0f : volume;

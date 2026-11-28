@@ -346,7 +346,10 @@ public static partial class GreyboxGraphicsPass
         if (flood != null) city.onlyWhileActive = flood.gameObject; else Debug.LogWarning("[소리] 물 차오름(FloodRise) 못 찾음");
         Z("Angel", Gaze("WingedEye_02", none), "amb_sky", 0.35f, FloorSurface.Stone);
         Z("SkyStairs", new Bounds(new Vector3(28f, 0f, -159f), new Vector3(14f, 140f, 30f)), "amb_sky", 0.25f, FloorSurface.Stone);
-        Z("FinalPool", new Bounds(new Vector3(28f, 20f, -222f), new Vector3(104f, 30f, 100f)), "amb_pool", 0.35f, FloorSurface.Tile); // 사용자: 마지막 수영장 물소리는 인트로와 같게
+        var finalPool = Z("FinalPool", new Bounds(new Vector3(28f, 20f, -222f), new Vector3(104f, 30f, 100f)), "amb_pool", 0.35f, FloorSurface.Tile); // 사용자: 마지막 수영장 물소리는 인트로와 같게
+        // 2026-11-28 QA: 마네킹에게 잡히면(숨은 엔딩 시작) 물소리가 멎어야 한다. 예전엔 비디오테이프 초반까지 들렸다.
+        var endGaze = GameObject.Find("Mannequin_InTubeSpot");
+        if (endGaze != null) { finalPool.silenceWhenFound = endGaze.GetComponent<GazeTarget>(); finalPool.silenceAllZones = true; } // 테이프가 다른 방을 비출 때도 조용히
 
         // 마지막 마네킹은 찾아도 찾음 소리 없이(사용자)
         foreach (var g in Object.FindObjectsByType<GazeTarget>(FindObjectsInactive.Include))
