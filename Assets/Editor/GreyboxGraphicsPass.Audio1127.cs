@@ -232,8 +232,8 @@ public static partial class GreyboxGraphicsPass
     {
         var go = GameObject.Find("GameAudio") ?? new GameObject("GameAudio");
         if (!go.TryGetComponent<GameAudio>(out var ga)) ga = go.AddComponent<GameAudio>();
-        GameAudio.CueClip C(Cue cue, string name, float vol, float spatial, float maxD) =>
-            new GameAudio.CueClip { cue = cue, clip = made.TryGetValue(name, out var c) ? c : null, volume = vol, spatial = spatial, maxDistance = maxD };
+        GameAudio.CueClip C(Cue cue, string name, float vol, float spatial, float maxD, bool roomOnly = false) =>
+            new GameAudio.CueClip { cue = cue, clip = made.TryGetValue(name, out var c) ? c : null, volume = vol, spatial = spatial, maxDistance = maxD, roomOnly = roomOnly };
         ga.cues = new[]
         {
             // 2026-11-27 2차 피드백: 전체적으로 크다, 찾음 소리 크다 → 낮춤
@@ -244,7 +244,8 @@ public static partial class GreyboxGraphicsPass
             C(Cue.DollFinal, "doll_final", 1f, 0.4f, 30f),
             C(Cue.Knock, "knock", 1f, 0.35f, 30f),            // 사용자: 노크는 중요 → 크게, 덜 멀어지게
             C(Cue.Fall, "fall", 0.9f, 0f, 10f),
-            C(Cue.Flicker, "flicker", 0.3f, 0.9f, 15f),
+            // 2026-11-30 QA: 샤워실·엔딩까지 들렸다(spatial 0.9 = 10%는 거리와 상관없이) → 완전 3D + 노란 방 안에서만
+            C(Cue.Flicker, "flicker", 0.3f, 1f, 15f, roomOnly: true),
             // 막 전환(순간이동) 소리는 뺐다: 물 없는 방에서 물거품 소리로 들렸다(2026-11-27 사용자). 이어지는 느낌도 살린다.
             C(Cue.Transition, "transition", 0f, 0f, 10f),
             C(Cue.EndingSwell, "ending_swell", 0.8f, 0f, 10f),
@@ -255,7 +256,7 @@ public static partial class GreyboxGraphicsPass
             C(Cue.VhsHiss, "amb_vhs", 0.35f, 0f, 10f),
             C(Cue.FallWind, "fall_wind", 0.7f, 0f, 10f),
             C(Cue.PeepEerie, "peep_eerie", 0.6f, 0f, 10f),     // 렌즈 너머라 귀 옆에서
-            C(Cue.Click, "click", 0.7f, 0.6f, 60f),            // 하늘 위 거대한 커서라 멀리까지
+            C(Cue.Click, "click", 0.7f, 1f, 60f, roomOnly: true), // 하늘 위 거대한 커서라 방 안에선 멀리까지. 2026-11-30 QA: 꽃무늬 복도부터 들렸다 → 컴퓨터 방 안에서만
         };
         ga.ambienceFade = 1.5f;
         ga.music = made.TryGetValue("menu_theme", out var theme) ? theme : null; // 메뉴와 같은 주제곡(인트로 처음, 숨겨진 엔딩)
@@ -331,10 +332,11 @@ public static partial class GreyboxGraphicsPass
         Z("Yellow", Gaze("Oddity_Clown", none), "amb_yellow", 0.35f, FloorSurface.Carpet);
         Z("Corridor", new Bounds(new Vector3(112f, 1.5f, -232f), new Vector3(152f, 6f, 6f)), "amb_corridor", 0.18f, FloorSurface.Wood);
         Z("Living", Gaze("Oddity_TV", none), "amb_living", 0.4f, FloorSurface.Carpet);
-        Z("Bedroom", Gaze("Oddity_BlanketFigure", none), "amb_blue", 0.7f, FloorSurface.Carpet);
+        // 2026-11-30 QA: 파란방이 다른 방보다 전반적으로 크다 → 0.7 → 0.45(약 -4dB). 노크(Cue.Knock)는 그대로.
+        Z("Bedroom", Gaze("Oddity_BlanketFigure", none), "amb_blue", 0.45f, FloorSurface.Carpet);
         // 파란 침실 복도(도어뷰어 문까지): 카펫. 들어오면 문 너머에서 한 번 노크(BlueRoomDoor.knockZone).
         var blueCorridor = new Bounds(new Vector3(56.8f, 1.5f, -134.7f), new Vector3(15f, 3f, 2f));
-        Z("BlueCorridor", blueCorridor, "amb_blue", 0.7f, FloorSurface.Carpet);
+        Z("BlueCorridor", blueCorridor, "amb_blue", 0.45f, FloorSurface.Carpet);
         var door = Object.FindAnyObjectByType<BlueRoomDoor>(FindObjectsInactive.Include);
         if (door != null) { door.knockZone = blueCorridor; EditorUtility.SetDirty(door); }
         var doll = Object.FindAnyObjectByType<DollStepper>();

@@ -112,6 +112,7 @@ public class HiddenEnding : MonoBehaviour
     public void ResetEnding()
     {
         StopAllCoroutines();
+        AudioZone.EndingMontage = false;
         Stage = 0;
         if (normalEndTrigger != null) normalEndTrigger.enabled = true;
         if (mannequin != null) { mannequin.SetActive(true); mannequin.transform.rotation = mannequinStartRot; }
@@ -145,6 +146,7 @@ public class HiddenEnding : MonoBehaviour
         GameAudio.StartLoop(Cue.VhsHiss, cam.transform.position);
         GameAudio.PlayMusic(3f);
         GameAudio.Play(Cue.TvSwitch, cam.transform.position);
+        AudioZone.EndingMontage = true; // 2026-11-30: 테이프가 비추는 방마다 그 방 환경음(카메라가 그 방으로 옮겨 간다)
         for (int i = 0; i < montageShots.Length; i++)
         {
             var shot = montageShots[i];
@@ -158,6 +160,7 @@ public class HiddenEnding : MonoBehaviour
             GameAudio.Play(Cue.TvSwitch, cam.transform.position);
             yield return Ramp(v => noiseAmount = v, noiseBase, 1f, staticTime);
         }
+        AudioZone.EndingMontage = false; // 마지막 방이 검게 사라지는 동안 방 소리도 같이 사라진다(다시 모든 방 끔)
         // 마지막 방은 검게 천천히 사라진다. 노이즈도 같이 꺼진다.
         // UI는 선형 색공간에서 섞이므로 보이는 밝기가 고르게 줄도록 알파 = 1 - (1-v)^2.2.
         yield return Ramp(v => { tvBlack.color = new Color(0f, 0f, 0f, 1f - Mathf.Pow(1f - v, 2.2f)); noiseAmount = noiseBase * (1f - v); }, 0f, 1f, tvFinalFade);

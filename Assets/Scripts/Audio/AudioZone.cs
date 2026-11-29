@@ -31,10 +31,22 @@ public class AudioZone : MonoBehaviour
 
     static readonly List<AudioZone> all = new List<AudioZone>();
 
+    /// <summary>
+    /// 숨은 엔딩의 비디오테이프가 지나온 방을 비추는 동안 참(HiddenEnding이 켜고 끈다).
+    /// 이 동안은 silenceAllZones를 무시해, 카메라가 옮겨 간 방의 환경음이 그 방 장면에서만 난다(2026-11-30 사용자: 예전처럼 방마다 그 방 소리).
+    /// 마네킹에게 잡힌 순간부터 테이프가 시작되기 전까지, 테이프가 끝난 뒤는 그대로 조용하다.
+    /// </summary>
+    public static bool EndingMontage;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => EndingMontage = false; // 도메인을 다시 불러오지 않는 Play에서 지난 값이 남지 않게
+
     /// <summary>지금 환경음을 낼 크기(출구가 열려 멎었으면 0).</summary>
     public float TargetVolume => Gate(volume,
-        (silenceWhenRevealed != null && silenceWhenRevealed.Revealed) || FoundSilence || AnyGlobalSilence(),
+        (silenceWhenRevealed != null && silenceWhenRevealed.Revealed) || FoundSilence || GlobalSilence(AnyGlobalSilence(), EndingMontage),
         onlyWhileActive == null || onlyWhileActive.activeInHierarchy);
+
+    /// <summary>모든 방을 끄는 조건: 누가 그 대상을 찾았고, 엔딩 테이프가 방을 비추는 중이 아닐 때.</summary>
+    public static bool GlobalSilence(bool anyFound, bool endingMontage) => anyFound && !endingMontage;
 
     bool FoundSilence => silenceWhenFound != null && silenceWhenFound.Found;
 

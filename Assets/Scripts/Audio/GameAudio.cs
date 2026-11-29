@@ -59,6 +59,8 @@ public class GameAudio : MonoBehaviour
         [Range(0f, 1f)] public float spatial = 0.6f;
         [Tooltip("이 거리(미터)까지 들린다(3D일 때).")]
         public float maxDistance = 25f;
+        [Tooltip("참이면 듣는 사람이 소리가 난 방(AudioZone) 안에 있을 때만 난다. 2026-11-30 QA: 노란 방 형광등 지직·컴퓨터 방 클릭이 샤워실·꽃무늬 복도·엔딩까지 들렸다(spatial이 1보다 작으면 그만큼은 거리와 상관없이 들린다).")]
+        public bool roomOnly;
     }
 
     public CueClip[] cues = new CueClip[0];
@@ -204,6 +206,13 @@ public class GameAudio : MonoBehaviour
     public static float FadeStep(float volume, float startVolume, float fade, float dt)
         => fade <= 0f ? volume : Mathf.MoveTowards(volume, 0f, startVolume * dt / fade);
 
+    /// <summary>
+    /// 방에서만 나는 소리를 낼지. roomOnly가 아니거나, 소리 난 자리가 어느 방에도 없으면 늘 낸다.
+    /// 아니면 듣는 사람이 같은 방(source == listener)에 있을 때만 낸다.
+    /// </summary>
+    public static bool RoomGate(bool roomOnly, Object source, Object listener)
+        => !roomOnly || source == null || source == listener;
+
     /// <summary>이 소리의 길이(초). 없으면 0.</summary>
     public static float Length(Cue cue)
     {
@@ -221,6 +230,11 @@ public class GameAudio : MonoBehaviour
     {
         var c = Find(cue);
         if (c == null || c.clip == null) return;
+        if (c.roomOnly)
+        {
+            var cam = Camera.main;
+            if (cam != null && !RoomGate(true, AudioZone.At(at), AudioZone.At(cam.transform.position))) return;
+        }
         int slot = next;
         var s = pool[slot];
         next = (next + 1) % pool.Length;

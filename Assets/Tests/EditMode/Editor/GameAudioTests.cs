@@ -189,4 +189,76 @@ public class GameAudioTests
         Assert.AreEqual("amb_pool", MenuAudio.AmbienceFor("menu_02_poolhall"));
         Assert.AreEqual("amb_city", MenuAudio.AmbienceFor("menu_03_city"));
     }
+
+    // 2026-11-30 QA: 노란 방 형광등·컴퓨터 방 클릭이 다른 방(샤워실, 꽃무늬 복도)과 엔딩까지 들렸다.
+    [Test]
+    public void RoomGate_RoomOnlyCueInOtherRoom_IsSilent()
+    {
+        // Arrange
+        var yellow = new GameObject("Yellow").AddComponent<AudioZone>();
+        var shower = new GameObject("Shower").AddComponent<AudioZone>();
+        try
+        {
+            // Act
+            bool play = GameAudio.RoomGate(true, yellow, shower);
+
+            // Assert
+            Assert.IsFalse(play);
+        }
+        finally { Object.DestroyImmediate(yellow.gameObject); Object.DestroyImmediate(shower.gameObject); }
+    }
+
+    [Test]
+    public void RoomGate_RoomOnlyCueInSameRoom_Plays()
+    {
+        // Arrange
+        var yellow = new GameObject("Yellow").AddComponent<AudioZone>();
+        try
+        {
+            // Act
+            bool play = GameAudio.RoomGate(true, yellow, yellow);
+
+            // Assert
+            Assert.IsTrue(play);
+        }
+        finally { Object.DestroyImmediate(yellow.gameObject); }
+    }
+
+    [Test]
+    public void RoomGate_NormalCueInOtherRoom_Plays()
+    {
+        // Arrange: 노크처럼 방 밖(문 너머)에서 나는 소리는 막지 않는다
+        var bedroom = new GameObject("Bedroom").AddComponent<AudioZone>();
+        var corridor = new GameObject("BlueCorridor").AddComponent<AudioZone>();
+        try
+        {
+            // Act
+            bool play = GameAudio.RoomGate(false, bedroom, corridor);
+
+            // Assert
+            Assert.IsTrue(play);
+        }
+        finally { Object.DestroyImmediate(bedroom.gameObject); Object.DestroyImmediate(corridor.gameObject); }
+    }
+
+    // 2026-11-30 사용자: 엔딩 테이프가 비추는 방마다 그 방 소리가 나야 한다(마네킹 뒤 모든 방 끔 규칙이 막고 있었다).
+    [Test]
+    public void GlobalSilence_DuringEndingMontage_IsOff()
+    {
+        // Act
+        bool silent = AudioZone.GlobalSilence(anyFound: true, endingMontage: true);
+
+        // Assert
+        Assert.IsFalse(silent);
+    }
+
+    [Test]
+    public void GlobalSilence_AfterCaughtBeforeMontage_IsOn()
+    {
+        // Act
+        bool silent = AudioZone.GlobalSilence(anyFound: true, endingMontage: false);
+
+        // Assert
+        Assert.IsTrue(silent);
+    }
 }
