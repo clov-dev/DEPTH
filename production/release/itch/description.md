@@ -2,7 +2,7 @@
 
 > 붙여 넣는 법: itch 편집기(Edit game → Description)에 위에서부터 차례로 넣는다.
 > `[이미지: …]` 자리에는 `page/` 폴더의 그 이미지를 넣는다.
-> 게임 속 영어 메뉴 이름은 아직 정하지 않아서 영어 설명에는 메뉴 이름을 쓰지 않았다(정해지면 저장 칸에 넣는다).
+> 게임 속 영어 메뉴 이름: 저장하기 = "Save", 이어하기 = "Resume"(2026-11-30 확정).
 
 > 2026-11-30 itch에 올림. GIF 3개(수영장·복도·도시)는 영어 칸에만 둔다. 한 줄 소개(tagline)도 영어로 바꿨다:
 > "First-person exploration horror. Find what's strange in an endless dream of pools, and wake up."
@@ -25,8 +25,8 @@ Every room hides something strange. Find it to go on to the next room.
 
 [이미지: h2_en.png]
 
-Press ESC to open the menu and save the room you are in.
-You can keep playing from there in the main menu.
+Press ESC and choose **"Save"** to save the room you are in.
+Choose **"Resume"** in the main menu to keep playing from there.
 
 [이미지: h3_en.png]
 
