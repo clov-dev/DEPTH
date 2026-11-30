@@ -261,4 +261,37 @@ public class GameAudioTests
         // Assert
         Assert.IsTrue(silent);
     }
+
+    [Test]
+    public void test_audiocraft_concat_overlaps_end_of_first_with_start_of_second()
+    {
+        // Arrange: 1채널, 주파수 10 → 겹침 0.3초 = 3프레임
+        var a = new float[] { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+        var b = new float[] { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 };
+
+        // Act
+        var o = AudioCraft.Concat(a, b, 1, 10, 0.3f);
+
+        // Assert: 길이 10 + 10 - 3, 앞은 a 그대로, 겹친 첫 프레임은 a, 끝은 b
+        Assert.AreEqual(17, o.Length);
+        Assert.AreEqual(1f, o[0], 1e-5f);
+        Assert.AreEqual(1f, o[7], 1e-5f);
+        Assert.AreEqual(2f, o[16], 1e-5f);
+    }
+
+    [Test]
+    public void test_audiocraft_makeloop_keephead_starts_with_unchanged_first_sound()
+    {
+        // Arrange: 처음 절반 1, 뒤 절반 0 (주파수 10, 겹침 0.2초 = 2프레임)
+        var s = new float[] { 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 };
+
+        // Act
+        var keep = AudioCraft.MakeLoop(s, 1, 10, 0.2f, true);
+        var plain = AudioCraft.MakeLoop(s, 1, 10, 0.2f);
+
+        // Assert: keepHead는 첫 샘플이 원래 크기, 보통 반복은 처음이 끝 소리(0)에서 시작
+        Assert.AreEqual(8, keep.Length);
+        Assert.AreEqual(1f, keep[0], 1e-5f);
+        Assert.AreEqual(0f, plain[0], 1e-5f);
+    }
 }

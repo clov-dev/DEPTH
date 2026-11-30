@@ -76,7 +76,13 @@ public static class AudioCraft
     /// 반복 재생해도 이음매가 들리지 않게 만든다: 끝 xfadeSeconds를 처음과 겹쳐 섞고, 그만큼 짧아진다.
     /// 결과의 마지막 샘플 다음에 첫 샘플이 오면 원래 소리처럼 이어진다.
     /// </summary>
-    public static float[] MakeLoop(float[] s, int channels, int freq, float xfadeSeconds)
+    public static float[] MakeLoop(float[] s, int channels, int freq, float xfadeSeconds) => MakeLoop(s, channels, freq, xfadeSeconds, false);
+
+    /// <summary>
+    /// <see cref="MakeLoop(float[], int, int, float)"/>와 같지만 keepHead면 처음 소리는 줄이지 않고 끝 소리만 그 위에서 사라진다.
+    /// 반복을 처음 틀었을 때 첫 소리가 바로 또렷하게 들려야 할 때 쓴다(2026-11-30 꽃무늬 복도: old_radio가 먼저).
+    /// </summary>
+    public static float[] MakeLoop(float[] s, int channels, int freq, float xfadeSeconds, bool keepHead)
     {
         int frames = s.Length / channels;
         int x = Mathf.Min(frames / 3, Mathf.RoundToInt(xfadeSeconds * freq));
@@ -91,7 +97,30 @@ public static class AudioCraft
             {
                 float head = s[f * channels + c];
                 float tail = s[(outFrames + f) * channels + c];
-                o[f * channels + c] = head * k + tail * (1f - k);
+                o[f * channels + c] = (keepHead ? head : head * k) + tail * (1f - k);
+            }
+        }
+        return o;
+    }
+
+    /// <summary>
+    /// 두 소리를 이어 붙인다: a의 끝 xfadeSeconds와 b의 처음을 겹쳐 섞는다(a는 사라지고 b는 커진다). 채널 수·주파수는 같아야 한다.
+    /// 결과 길이 = a + b - 겹친 길이. 겹칠 길이는 짧은 쪽의 1/3을 넘지 않는다.
+    /// </summary>
+    public static float[] Concat(float[] a, float[] b, int channels, int freq, float xfadeSeconds)
+    {
+        int fa = a.Length / channels, fb = b.Length / channels;
+        int x = Mathf.Max(0, Mathf.Min(Mathf.Min(fa, fb) / 3, Mathf.RoundToInt(xfadeSeconds * freq)));
+        var o = new float[(fa + fb - x) * channels];
+        System.Array.Copy(a, o, a.Length);
+        for (int f = 0; f < fb; f++)
+        {
+            float k = f < x ? (float)f / x : 1f; // b 쪽 비중
+            for (int c = 0; c < channels; c++)
+            {
+                int i = (fa - x + f) * channels + c;
+                float prev = f < x ? o[i] * (1f - k) : 0f;
+                o[i] = prev + b[f * channels + c] * k;
             }
         }
         return o;

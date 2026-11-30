@@ -18,9 +18,9 @@ public static partial class GreyboxGraphicsPass
 
     struct SfxSpec
     {
-        public string name, source; public SfxKind kind; public float maxSeconds, drive; public bool menu, menuCopy;
-        public SfxSpec(string n, string s, SfxKind k, float max = 0f, float drive = 0f, bool menu = false, bool menuCopy = false)
-        { name = n; source = s; kind = k; maxSeconds = max; this.drive = drive; this.menu = menu; this.menuCopy = menuCopy; }
+        public string name, source, then; public SfxKind kind; public float maxSeconds, drive; public bool menu, menuCopy;
+        public SfxSpec(string n, string s, SfxKind k, float max = 0f, float drive = 0f, bool menu = false, bool menuCopy = false, string then = null)
+        { name = n; source = s; kind = k; maxSeconds = max; this.drive = drive; this.menu = menu; this.menuCopy = menuCopy; this.then = then; }
         public string Dir => menu ? SfxMenuDir : SfxGameDir;
     }
 
@@ -52,6 +52,9 @@ public static partial class GreyboxGraphicsPass
         new SfxSpec("amb_shower", "shower_drops", SfxKind.Loop),
         new SfxSpec("amb_yellow", "music_box", SfxKind.Loop),
         new SfxSpec("amb_living", "tv_static", SfxKind.Loop),
+        new SfxSpec("amb_doll", "projector_loop", SfxKind.Loop), // 2026-11-30: 목각인형 화실(전엔 조용). 사용자 선택: 영사기 + 나무 인형 통 소리
+        // 2026-11-30 꽃무늬 복도: 형광등 웅웅(노이즈 같다) → 옆방 옛 라디오. 사용자: 라디오 두 개를 이어서, old_radio 먼저
+        new SfxSpec("amb_floral", "old_radio", SfxKind.Loop, then: "vintage_radio"),
         new SfxSpec("amb_computer", "computer_loop", SfxKind.Loop),
         new SfxSpec("amb_city", "sunken_city", SfxKind.Loop, menuCopy: true),
         new SfxSpec("amb_sky", "open_sky", SfxKind.Loop),
@@ -131,9 +134,24 @@ public static partial class GreyboxGraphicsPass
             {
                 if (!ReadSamples(sources[0], out var s, out int ch, out int fq)) continue;
                 s = AudioCraft.TrimLeadingSilence(s, ch, fq, 0.02f, 0.02f);
+                bool joined = false;
+                if (spec.then != null)
+                {
+                    // 두 원본을 이어 붙인다(앞 원본이 먼저). 크기를 먼저 맞춰 둘이 비슷하게 들리게.
+                    var next = FindSfxSources(spec.then);
+                    if (next.Count == 0) Debug.LogWarning("[소리] 이어 붙일 원본 없음: " + spec.then);
+                    else if (ReadSamples(next[0], out var s2, out int ch2, out int fq2) && ch2 == ch && fq2 == fq)
+                    {
+                        s2 = AudioCraft.TrimLeadingSilence(s2, ch, fq, 0.02f, 0.02f);
+                        AudioCraft.Normalize(s, 1f); AudioCraft.Normalize(s2, 1f);
+                        s = AudioCraft.Concat(s, s2, ch, fq, 0.75f);
+                        joined = true;
+                    }
+                    else Debug.LogWarning($"[소리] 이어 붙이기 실패(채널·주파수 다름): {spec.source} + {spec.then}");
+                }
                 if (spec.kind == SfxKind.Loop || spec.kind == SfxKind.Music)
                 {
-                    s = AudioCraft.MakeLoop(s, ch, fq, spec.kind == SfxKind.Music ? 2.5f : 0.75f);
+                    s = AudioCraft.MakeLoop(s, ch, fq, spec.kind == SfxKind.Music ? 2.5f : 0.75f, joined); // 이어 붙인 소리는 처음(앞 원본)이 바로 또렷하게
                     AudioCraft.Normalize(s, 1f);
                     AudioCraft.Drive(s, spec.drive);
                     AudioCraft.Normalize(s, spec.kind == SfxKind.Music ? 0.8f : 0.7f);
@@ -330,7 +348,7 @@ public static partial class GreyboxGraphicsPass
         var showerOdd = GameObject.Find("Oddity_Shower_Up");
         if (showerOdd != null) shower.silenceWhenFound = showerOdd.GetComponent<GazeTarget>();
         Z("Yellow", Gaze("Oddity_Clown", none), "amb_yellow", 0.35f, FloorSurface.Carpet);
-        Z("Corridor", new Bounds(new Vector3(112f, 1.5f, -232f), new Vector3(152f, 6f, 6f)), "amb_corridor", 0.18f, FloorSurface.Wood);
+        Z("Corridor", new Bounds(new Vector3(112f, 1.5f, -232f), new Vector3(152f, 6f, 6f)), A("amb_floral") != null ? "amb_floral" : "amb_corridor", A("amb_floral") != null ? 0.3f : 0.18f, FloorSurface.Wood); // 2026-11-30: 옛 라디오(금 간 복도는 형광등 그대로)
         Z("Living", Gaze("Oddity_TV", none), "amb_living", 0.4f, FloorSurface.Carpet);
         // 2026-11-30 QA: 파란방이 다른 방보다 전반적으로 크다 → 0.7 → 0.45(약 -4dB). 노크(Cue.Knock)는 그대로.
         Z("Bedroom", Gaze("Oddity_BlanketFigure", none), "amb_blue", 0.45f, FloorSurface.Carpet);
@@ -340,7 +358,7 @@ public static partial class GreyboxGraphicsPass
         var door = Object.FindAnyObjectByType<BlueRoomDoor>(FindObjectsInactive.Include);
         if (door != null) { door.knockZone = blueCorridor; EditorUtility.SetDirty(door); }
         var doll = Object.FindAnyObjectByType<DollStepper>();
-        if (doll != null) { var b = doll.room; b.Expand(new Vector3(1f, 2f, 1f)); Z("DollRoom", b, null, 0f, FloorSurface.Wood); }
+        if (doll != null) { var b = doll.room; b.Expand(new Vector3(1f, 2f, 1f)); Z("DollRoom", b, A("amb_doll") != null ? "amb_doll" : null, 0.35f, FloorSurface.Wood); }
         Z("Computer", Gaze("Oddity_WanderCursor", none), "amb_computer", 0.35f, FloorSurface.Carpet);
         // 가라앉은 도시: 물이 차오르기 전엔 조용하고, 물(FloodRise)이 켜지면 차오르는 물소리
         var city = Z("City", Gaze("Oddity_FloodedWindow", none), A("amb_flood") != null ? "amb_flood" : "amb_city", 0.2f, FloorSurface.Tile); // 사용자: 많이 줄이기
@@ -358,5 +376,6 @@ public static partial class GreyboxGraphicsPass
             if (g.name == "Mannequin_InTubeSpot") { g.foundSound = false; EditorUtility.SetDirty(g); }
 
         ApplyFeedback1127b();
+        ApplyEndingDollShot();
     }
 }
