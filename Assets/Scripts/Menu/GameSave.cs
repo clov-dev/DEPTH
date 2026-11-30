@@ -10,9 +10,19 @@ using UnityEngine.SceneManagement;
 public static class GameSave
 {
     [Serializable]
-    class Data { public string scene; public int room = -1; public string savedAt; }
+    class Data { public string scene; public int room = -1; public string savedAt; public int version; }
 
     const string Key = "save.slot0";
+
+    /// <summary>저장 형식 판. 0 = 목각인형 화실이 방 목록에 없던 때(2026-11-30 전), 1 = 화실이 7번에 들어간 뒤.</summary>
+    public const int Version = 1;
+
+    /// <summary>
+    /// 예전 판에서 저장한 방 번호를 지금 방 목록 번호로 바꾼다. 판 0의 7번(파란 침실) 이후는 화실이 끼어 한 칸씩 밀렸다.
+    /// (밀지 않으면 침실 이후에 저장한 사람이 한 방 앞인 화실에서 이어하게 된다.)
+    /// </summary>
+    public static int MigrateRoom(int room, int version) =>
+        version < 1 && room >= RoomRoute.DollRoom ? room + 1 : room;
 
     /// <summary>저장된 게임이 있는가.</summary>
     public static bool Exists => PlayerPrefs.HasKey(Key);
@@ -21,7 +31,7 @@ public static class GameSave
     public static int SavedRoom()
     {
         var d = Read();
-        return d != null ? d.room : -1;
+        return d != null ? MigrateRoom(d.room, d.version) : -1;
     }
 
     /// <summary>저장 시각 문자열(없으면 빈 문자열).</summary>
@@ -34,7 +44,7 @@ public static class GameSave
     /// <summary>방에 들어섰을 때 자동 저장한다.</summary>
     public static void SaveRoom(string scene, int room)
     {
-        var d = new Data { scene = scene, room = room, savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm") };
+        var d = new Data { scene = scene, room = room, savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"), version = Version };
         PlayerPrefs.SetString(Key, JsonUtility.ToJson(d));
         PlayerPrefs.Save();
     }
@@ -61,7 +71,7 @@ public static class GameSave
     {
         var d = Read();
         if (d == null || string.IsNullOrEmpty(d.scene)) return;
-        RoomCheckpoint.ContinueFrom(d.room);
+        RoomCheckpoint.ContinueFrom(MigrateRoom(d.room, d.version));
         Time.timeScale = 1f;
         SceneManager.LoadScene(d.scene);
     }

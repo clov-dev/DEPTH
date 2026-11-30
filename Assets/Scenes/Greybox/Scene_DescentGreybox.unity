@@ -10726,7 +10726,7 @@ MonoBehaviour:
   requiredZones:
   - BedroomShadow
   showOnReveal: []
-  order: 7
+  order: 8
   openTime: 0
   spill: []
 --- !u!1 &41628105
@@ -103966,7 +103966,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 60
     distanceFadeEnd: 80
-    textureOffset: {x: 0, y: 0, z: 0}
+    textureOffset: {x: -0, y: -0, z: -0}
     falloffMode: 0
     maskMode: 0
     materialMask: {fileID: 0}
@@ -234979,7 +234979,7 @@ MonoBehaviour:
   requiredZones:
   - AngelOddEye
   showOnReveal: []
-  order: 10
+  order: 11
   openTime: 0
   spill: []
 --- !u!1 &1030287482
@@ -256397,7 +256397,7 @@ MonoBehaviour:
   - CityFloodedWindow
   showOnReveal:
   - {fileID: 1886988932}
-  order: 9
+  order: 10
   openTime: 0
   spill: []
 --- !u!4 &1126177605
@@ -447499,7 +447499,7 @@ MonoBehaviour:
   requiredZones:
   - ComputerCursor
   showOnReveal: []
-  order: 8
+  order: 9
   openTime: 0
   spill: []
 --- !u!4 &1942408519

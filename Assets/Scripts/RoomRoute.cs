@@ -12,10 +12,13 @@ public static class RoomRoute
     /// <summary>본편 씬 이름.</summary>
     public const string SceneName = "Scene_DescentGreybox";
 
+    /// <summary>목각인형 화실 번호(거실 다음, 침실 앞). 2026-11-25에 방을 만들고 2026-11-30에 목록에 넣었다(그 전 저장은 GameSave가 한 칸 밀어 읽는다).</summary>
+    public const int DollRoom = 7;
+
     /// <summary>방 이름(진행 순서). 0번은 처음 시작 자리, 나머지는 그 방으로 들어가는 통로 막힘(또는 도착 자리) 이름과 짝이다.</summary>
-    public static readonly string[] RoomNames = { "인트로 메인", "수영장 홀", "금 간 복도", "잠긴 샤워실", "노란 방", "꽃무늬 복도", "밤의 거실", "파란 침실", "컴퓨터 속", "가라앉은 도시", "천사 방", "하늘 계단", "마지막 수영장" };
+    public static readonly string[] RoomNames = { "인트로 메인", "수영장 홀", "금 간 복도", "잠긴 샤워실", "노란 방", "꽃무늬 복도", "밤의 거실", "목각인형 화실", "파란 침실", "컴퓨터 속", "가라앉은 도시", "천사 방", "하늘 계단", "마지막 수영장" };
     /// <summary>방마다 들어가는 통로 막힘 이름. Spawn_으로 시작하면 순간이동으로 도착하는 방의 도착 자리 표시다.</summary>
-    public static readonly string[] EntryMarkers = { null, "Seal_IntroToHall", "Seal_HallToCrack", "Seal_CrackToShower", "Seal_ShowerToYellow", "Spawn_CorridorArrival", "Seal_YellowToLiving", "Seal_LivingToBedroom", "Spawn_ComputerArrival", "Spawn_CityArrival", "Spawn_AngelArrival", "Seal_AngelToStairs", "Seal_StairsToSame" };
+    public static readonly string[] EntryMarkers = { null, "Seal_IntroToHall", "Seal_HallToCrack", "Seal_CrackToShower", "Seal_ShowerToYellow", "Spawn_CorridorArrival", "Seal_YellowToLiving", "Spawn_DollRoomArrival", "Seal_LivingToBedroom", "Spawn_ComputerArrival", "Spawn_CityArrival", "Spawn_AngelArrival", "Seal_AngelToStairs", "Seal_StairsToSame" };
 
     /// <summary>통로 막힘 판 면에서 방 안쪽으로 이만큼 들어간 곳에 선다(미터). 보이지 않는 벽(0.45m)보다 충분히 멀어야 한다.</summary>
     const float SpawnDepth = 2f;
@@ -24,7 +27,7 @@ public static class RoomRoute
     public static bool IsValidRoom(int room) => room >= 0 && room < RoomNames.Length;
 
     /// <summary>
-    /// 방 번호(0~12)의 시작 상태로 맞추고 플레이어를 그 방 입구에 세운다. 0이면 introPos/introRot에 세운다.
+    /// 방 번호(0~13)의 시작 상태로 맞추고 플레이어를 그 방 입구에 세운다. 0이면 introPos/introRot에 세운다.
     /// 성공하면 참.
     /// </summary>
     public static bool Restore(int room, Transform player, Vector3 introPos, Quaternion introRot)

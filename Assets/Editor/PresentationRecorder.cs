@@ -117,28 +117,28 @@ public static class PresentationRecorder
         // 파란 침실 복도: 들어서는 순간 문 너머에서 노크가 한 번 난다. 녹화가 시작된 뒤 들어서야 노크가 찍히므로
         // 처음 1.5초는 침실(복도 밖)에 서 있다가(편집에서 자른다) 복도로 옮겨 문 쪽으로 걷는다.
         // 파란 침실(2026-11-28 다시): 방 전체 분위기. 입구(북)에서 남쪽을 보고 들어와 왼쪽(동, 복도 입구) → 오른쪽(서) → 지나온 쪽(북)
-        new Clip { name = "13_blue", room = 7, seconds = 20f, segs = new[] {
+        new Clip { name = "13_blue", room = 8, seconds = 20f, segs = new[] {
             new Seg { seconds = 20f, pts = new[] { V(40.8f, -126.4f), V(43f, -128.8f) },
                       yaw = new[] { 180f, 140f, 100f, 100f, 150f, 200f, 240f, 240f, 290f, 250f, 200f, 180f }, pitch = new[] { -3f, -5f, 0f, -4f, 0f, 2f, 0f } } } },
-        new Clip { name = "13b_blue_corridor", room = 7, seconds = 18.5f, segs = new[] {
+        new Clip { name = "13b_blue_corridor", room = 8, seconds = 18.5f, segs = new[] {
             new Seg { seconds = 1.5f, pts = new[] { V(44f, -130f) }, yaw = new[] { 70f } },
             new Seg { seconds = 17f, pts = new[] { V(50.2f, -134.7f), V(58f, -134.7f) }, yaw = new[] { 90f, 88f, 92f, 90f }, pitch = new[] { 0f, -2f, 0f } } } },
-        new Clip { name = "14_computer", room = 8, seconds = 17f, segs = new[] {
+        new Clip { name = "14_computer", room = 9, seconds = 17f, segs = new[] {
             new Seg { seconds = 17f, pts = new[] { V(58f, -142f), V(58f, -154f) }, yaw = new[] { 180f, 150f, 210f, 180f }, pitch = new[] { 0f, 8f, 5f } } } },
         // 가라앉은 도시(2026-11-28 다시): 3초 앞으로 걸으며 훑다가 멈춰 큰 집들을 올려다본다(중압감) → 옆으로 훑으며 내려온다
-        new Clip { name = "15_city", room = 9, seconds = 20f, segs = new[] {
+        new Clip { name = "15_city", room = 10, seconds = 20f, segs = new[] {
             new Seg { seconds = 4f, pts = new[] { V(130f, -142.3f), V(130f, -146.5f) }, yaw = new[] { 150f, 175f, 205f }, pitch = new[] { 0f, 4f } },
             new Seg { seconds = 16f, teleport = false, pts = new[] { V(130f, -146.5f), V(130f, -148f) },
                       yaw = new[] { 205f, 200f, 195f, 195f, 175f, 150f, 135f, 135f, 160f }, pitch = new[] { 4f, 22f, 38f, 38f, 30f, 24f, 12f, 5f, 2f } } } },
         // 천사 방(2026-11-28 다시): 방 전체. 서쪽을 보고 들어와 왼쪽(남, 천사) → 정면 → 오른쪽(북) → 높은 천장의 눈들을 올려다보고 → 다시 가운데
-        new Clip { name = "16_angel", room = 10, seconds = 20f, segs = new[] {
+        new Clip { name = "16_angel", room = 11, seconds = 20f, segs = new[] {
             new Seg { seconds = 20f, pts = new[] { V(36.3f, -133.4f), V(32f, -128.5f) },
                       yaw = new[] { 270f, 230f, 210f, 210f, 260f, 320f, 360f, 360f, 320f, 270f, 250f }, pitch = new[] { -4f, -3f, -2f, 0f, 10f, 22f, 22f, 8f, -2f } } } },
-        new Clip { name = "17_stairs", room = 11, seconds = 18f, segs = new[] {
+        new Clip { name = "17_stairs", room = 12, seconds = 18f, segs = new[] {
             new Seg { seconds = 18f, pts = new[] { V(28.15f, -147f), V(28.15f, -148f), V(28.15f, -160f) }, yaw = new[] { 180f, 180f, 180f }, pitch = new[] { 22f, 15f, 5f } } } },
         // 마지막 수영장(2026-11-28 다시): 하늘 계단 꼭대기에서 올라와 앞으로 → 등 뒤 통로가 닫히는 소리 → 뒤돌아 벽을 한 번 보고 → 다시 앞을 보고 걷는다.
         // 통로(z -173 근처)를 앞을 본 채 지나가면 그 순간 막히며 소리가 난다(SealBehindPassage).
-        new Clip { name = "18_final", room = 12, seconds = 21f, segs = new[] {
+        new Clip { name = "18_final", room = 13, seconds = 21f, segs = new[] {
             // 방 맞추기가 플레이어를 방 안에 세우는 순간 통로가 이미 막힌다 → 계단 꼭대기로 옮긴 뒤 다시 연다
             new Seg { seconds = 6f, pts = new[] { V(28.15f, -169f), V(28.15f, -177.5f) }, yaw = new[] { 180f, 180f }, pitch = new[] { 6f, 0f },
                       onStart = () => { var s = StairsSeal(); if (s != null) s.ResetSeal(); },
@@ -146,7 +146,7 @@ public static class PresentationRecorder
                       onTick = p => { var s = StairsSeal(); if (s != null && !s.Sealed && s.DepthPastFace(p) >= 0.6f) s.Seal(); } },
             new Seg { seconds = 8f, teleport = false, pts = new[] { V(28.15f, -177.5f) }, yaw = new[] { 180f, 180f, 270f, 360f, 360f, 360f, 280f, 180f } },
             new Seg { seconds = 7f, teleport = false, pts = new[] { V(28.15f, -177.5f), V(28.15f, -186f) }, yaw = new[] { 180f, 172f, 188f, 180f }, pitch = new[] { 0f, -2f, 0f } } } },
-        new Clip { name = "19_ending_vhs", kind = Kind.Ending, room = 12, seconds = 59f, gazeOn = new[] { "Mannequin_InTubeSpot" }, releaseOnFound = true, segs = new[] {
+        new Clip { name = "19_ending_vhs", kind = Kind.Ending, room = 13, seconds = 59f, gazeOn = new[] { "Mannequin_InTubeSpot" }, releaseOnFound = true, segs = new[] {
             // 2.5m 앞에서 마네킹 가슴을 정확히 본다(2026-11-28: 4m 앞에선 떠다니는 공이 시선을 가려 엔딩이 시작되지 않았다)
             new Seg { seconds = 59f, pts = new[] { V(27.34f, -246.5f) }, yaw = new[] { 180f }, pitch = new[] { -12f },
                       hasLookAt = true, lookAt = new Vector3(27.35f, 12.3f, -248.99f), lookFrom = 0f } } },

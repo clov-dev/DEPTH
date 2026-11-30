@@ -3,7 +3,7 @@ using NUnit.Framework;
 /// <summary>방에 들어서면 자동 저장(RoomCheckpoint): 어느 방을 저장할지 고르는 규칙.</summary>
 public class RoomCheckpointTests
 {
-    const int RoomCount = 13; // RoomRoute.RoomNames 수(인트로 + 12개 방)
+    const int RoomCount = 14; // RoomRoute.RoomNames 수(인트로 + 13개 방)
 
     static bool[] Entered(params int[] rooms)
     {

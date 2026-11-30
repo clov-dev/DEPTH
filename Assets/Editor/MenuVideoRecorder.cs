@@ -59,7 +59,7 @@ public static class MenuVideoRecorder
         new Shot { name = "flamingo", room = 0, pos = new Vector3(0.4f, 0.95f, 11.0f), look = new Vector3(-0.6f, 0.4f, 0.5f), fov = 50f, seconds = 14f },
         new Shot { name = "poolhall", room = 1, pos = new Vector3(-2.0f, 1.5f, -88.5f), look = new Vector3(1.0f, 4.0f, -112f), fov = 55f, seconds = 14f,
                    hide = new[] { "VARCO_SwimCapFigure" } },
-        new Shot { name = "city", room = 9, pos = new Vector3(130f, 2.4f, -143f), look = new Vector3(126f, 2.2f, -165f), fov = 60f, seconds = 14f,
+        new Shot { name = "city", room = 10, pos = new Vector3(130f, 2.4f, -143f), look = new Vector3(126f, 2.2f, -165f), fov = 60f, seconds = 14f,
                    hide = new[] { "Oddity_FloodedWindow" }, floodStartY = 0.08f, floodRate = 0.05f }, // 녹화 시작 약 0.2m → 끝 약 0.9m
     };
 
