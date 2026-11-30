@@ -12,10 +12,11 @@ using UnityEngine.Rendering.HighDefinition;
 public static class GameSettings
 {
     // ---- 선택지 ----------------------------------------------------------
-    public static readonly string[] ScreenModeLabels = { "전체 화면", "창 모드", "테두리 없음" };
-    public static readonly string[] FrameRateLabels = { "30", "60", "120", "제한 없음" };
+    // 글자는 지금 언어(Loc)로 그때그때 만든다(2026-11-30 한/영)
+    public static string[] ScreenModeLabels => new[] { Loc.T("opt.fullscreen"), Loc.T("opt.windowed"), Loc.T("opt.borderless") };
+    public static string[] FrameRateLabels => new[] { "30", "60", "120", Loc.T("opt.unlimited") };
     static readonly int[] FrameRateValues = { 30, 60, 120, -1 };
-    public static readonly string[] OnOffLabels = { "끔", "켬" };
+    public static string[] OnOffLabels => new[] { Loc.T("opt.off"), Loc.T("opt.on") };
 
     static readonly Vector2Int[] ResolutionCandidates =
     {
@@ -70,7 +71,7 @@ public static class GameSettings
     public static bool DlssSupported => Application.isPlaying && HDDynamicResolutionPlatformCapabilities.DLSSDetected;
 
     /// <summary>DLSS 행 선택지. 못 쓰는 컴퓨터에서는 "지원 안 됨" 하나만.</summary>
-    public static string[] DlssLabels() => DlssSupported || !Application.isPlaying ? OnOffLabels : new[] { "지원 안 됨" };
+    public static string[] DlssLabels() => DlssSupported || !Application.isPlaying ? OnOffLabels : new[] { Loc.T("opt.unsupported") };
 
     /// <summary>카메라가 DLSS로 그릴지(설정이 켬이고 지원될 때만).</summary>
     public static bool UseDlss(int setting, bool supported) => setting == 1 && supported;

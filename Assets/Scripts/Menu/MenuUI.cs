@@ -165,10 +165,10 @@ public static class MenuUIFactory
         const float pitch = 76f, right = -190f;
         float top = (0.365f - 0.5f) * 1080f + pitch * 2f;
         var anchor = new Vector2(1, 0.5f);
-        refs.primaryButton = MenuItem(parent, "시작하기", anchor, new Vector2(right, top), TextAnchor.MiddleRight, 42, refs);
-        refs.continueButton = MenuItem(parent, "이어하기", anchor, new Vector2(right, top - pitch), TextAnchor.MiddleRight, 42, refs);
-        refs.settingsButton = MenuItem(parent, "설정", anchor, new Vector2(right, top - pitch * 2), TextAnchor.MiddleRight, 42, refs);
-        refs.quitButton = MenuItem(parent, "종료하기", anchor, new Vector2(right, top - pitch * 3), TextAnchor.MiddleRight, 42, refs);
+        refs.primaryButton = MenuItem(parent, Loc.T("menu.start"), anchor, new Vector2(right, top), TextAnchor.MiddleRight, 42, refs);
+        refs.continueButton = MenuItem(parent, Loc.T("menu.continue"), anchor, new Vector2(right, top - pitch), TextAnchor.MiddleRight, 42, refs);
+        refs.settingsButton = MenuItem(parent, Loc.T("menu.settings"), anchor, new Vector2(right, top - pitch * 2), TextAnchor.MiddleRight, 42, refs);
+        refs.quitButton = MenuItem(parent, Loc.T("menu.quit"), anchor, new Vector2(right, top - pitch * 3), TextAnchor.MiddleRight, 42, refs);
 
         BuildTitle(parent);
     }
@@ -215,10 +215,10 @@ public static class MenuUIFactory
     {
         // 2026-11-28 QA: 메뉴 묶음을 조금 아래로(-70 → -150), "저장하기"를 다시 넣었다(누르면 지금 방을 바로 저장, 이어하기가 켜진다).
         const float top = -150f, pitch = 64f, left = 90f;
-        refs.primaryButton = MenuItem(parent, "계속하기", new Vector2(0, 1), new Vector2(left, top), TextAnchor.MiddleLeft, 34, refs);
-        refs.saveButton = MenuItem(parent, "저장하기", new Vector2(0, 1), new Vector2(left, top - pitch), TextAnchor.MiddleLeft, 34, refs);
-        refs.settingsButton = MenuItem(parent, "설정", new Vector2(0, 1), new Vector2(left, top - pitch * 2), TextAnchor.MiddleLeft, 34, refs);
-        refs.quitButton = MenuItem(parent, "메인으로 나가기", new Vector2(0, 1), new Vector2(left, top - pitch * 3), TextAnchor.MiddleLeft, 34, refs);
+        refs.primaryButton = MenuItem(parent, Loc.T("pause.resume"), new Vector2(0, 1), new Vector2(left, top), TextAnchor.MiddleLeft, 34, refs);
+        refs.saveButton = MenuItem(parent, Loc.T("pause.save"), new Vector2(0, 1), new Vector2(left, top - pitch), TextAnchor.MiddleLeft, 34, refs);
+        refs.settingsButton = MenuItem(parent, Loc.T("menu.settings"), new Vector2(0, 1), new Vector2(left, top - pitch * 2), TextAnchor.MiddleLeft, 34, refs);
+        refs.quitButton = MenuItem(parent, Loc.T("pause.toMain"), new Vector2(0, 1), new Vector2(left, top - pitch * 3), TextAnchor.MiddleLeft, 34, refs);
         // 왼쪽 아래 "일시정지" 글자는 2026-11-25 사용자 요청으로 뺐다.
     }
 
@@ -239,23 +239,25 @@ public static class MenuUIFactory
             back.color = new Color(0f, 0f, 0f, 0.7f);
         }
 
-        float y = -40f; const float pitch = 74f; // 2026-11-25 DLSS 행을 넣으며 82 → 74(메인 메뉴 패널 높이 안에 들게)
+        float y = -40f; const float pitch = 68f; // 2026-11-25 DLSS 행을 넣으며 82 → 74, 2026-11-30 언어 행을 넣으며 68(메인 메뉴 패널 높이 안에 들게)
         float labelW = 440f;
 
         refs.ResetPending();
         // 화면 모드/해상도는 고르기만 하고 '적용하기'를 눌러야 바뀐다.
-        AddOptionRow(panel, refs, "화면 모드", GameSettings.ScreenModeLabels, () => refs.pendingScreenMode, i => refs.pendingScreenMode = i, ref y, pitch, labelW, true);
-        AddOptionRow(panel, refs, "해상도", GameSettings.ResolutionLabels(), () => refs.pendingResolution, i => refs.pendingResolution = i, ref y, pitch, labelW, true);
-        AddOptionRow(panel, refs, "프레임 제한", GameSettings.FrameRateLabels, () => refs.pendingFrameRate, i => refs.pendingFrameRate = i, ref y, pitch, labelW, true);
-        AddOptionRow(panel, refs, "모션 블러", GameSettings.OnOffLabels, () => refs.pendingMotionBlur, i => refs.pendingMotionBlur = i, ref y, pitch, labelW, true);
+        // 언어(2026-11-30): 누르는 즉시 바뀌고 메뉴를 다시 그린다(적용하기 필요 없음)
+        AddOptionRow(panel, refs, Loc.T("set.language"), Loc.LanguageNames, () => (int)Loc.Current, i => Loc.Set((Lang)i), ref y, pitch, labelW, true);
+        AddOptionRow(panel, refs, Loc.T("set.screenMode"), GameSettings.ScreenModeLabels, () => refs.pendingScreenMode, i => refs.pendingScreenMode = i, ref y, pitch, labelW, true);
+        AddOptionRow(panel, refs, Loc.T("set.resolution"), GameSettings.ResolutionLabels(), () => refs.pendingResolution, i => refs.pendingResolution = i, ref y, pitch, labelW, true);
+        AddOptionRow(panel, refs, Loc.T("set.frameRate"), GameSettings.FrameRateLabels, () => refs.pendingFrameRate, i => refs.pendingFrameRate = i, ref y, pitch, labelW, true);
+        AddOptionRow(panel, refs, Loc.T("set.motionBlur"), GameSettings.OnOffLabels, () => refs.pendingMotionBlur, i => refs.pendingMotionBlur = i, ref y, pitch, labelW, true);
         // DLSS: NVIDIA RTX 그래픽 카드에서만 켤 수 있다(2026-11-25 사용자 결정: 기본 끔, 설정에서 고르기)
-        AddOptionRow(panel, refs, "DLSS", GameSettings.DlssLabels(), () => refs.pendingDlss, i => refs.pendingDlss = GameSettings.DlssSupported ? i : 0, ref y, pitch, labelW, true);
-        AddSliderRow(panel, refs, "음량", () => refs.pendingVolume, v => refs.pendingVolume = v, ref y, pitch, labelW, v => Mathf.RoundToInt(v * 100) + "%");
-        AddSliderRow(panel, refs, "밝기", () => refs.pendingBrightness, v => refs.pendingBrightness = v, ref y, pitch, labelW, v => ((v - 0.5f) * 2f).ToString("+0.0;-0.0;0.0"));
-        AddSliderRow(panel, refs, "마우스 감도", () => refs.pendingSensitivity, v => refs.pendingSensitivity = v, ref y, pitch, labelW, v => Mathf.Lerp(0.3f, 3f, v).ToString("0.0") + "x");
+        AddOptionRow(panel, refs, Loc.T("set.dlss"), GameSettings.DlssLabels(), () => refs.pendingDlss, i => refs.pendingDlss = GameSettings.DlssSupported ? i : 0, ref y, pitch, labelW, true);
+        AddSliderRow(panel, refs, Loc.T("set.volume"), () => refs.pendingVolume, v => refs.pendingVolume = v, ref y, pitch, labelW, v => Mathf.RoundToInt(v * 100) + "%");
+        AddSliderRow(panel, refs, Loc.T("set.brightness"), () => refs.pendingBrightness, v => refs.pendingBrightness = v, ref y, pitch, labelW, v => ((v - 0.5f) * 2f).ToString("+0.0;-0.0;0.0"));
+        AddSliderRow(panel, refs, Loc.T("set.sensitivity"), () => refs.pendingSensitivity, v => refs.pendingSensitivity = v, ref y, pitch, labelW, v => Mathf.Lerp(0.3f, 3f, v).ToString("0.0") + "x");
 
         // 적용하기(화면 모드/해상도)
-        var apply = NewText("Apply", panel, "적용하기", 30, Color.white, TextAnchor.MiddleRight);
+        var apply = NewText("Apply", panel, Loc.T("set.apply"), 30, Color.white, TextAnchor.MiddleRight);
         var ar = apply.rectTransform;
         ar.anchorMin = ar.anchorMax = new Vector2(1, 1); ar.pivot = new Vector2(1, 1);
         ar.anchoredPosition = new Vector2(-40f, y - 10f); ar.sizeDelta = new Vector2(300, 50);

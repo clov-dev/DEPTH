@@ -28,7 +28,7 @@ public class IntroMonologue : MonoBehaviour
 
     // ---- 목표 안내(2026-11-27 사용자 요청): 혼잣말 뒤 오른쪽 위에 얇은 글꼴로 띄웠다가 스르르 사라진다 ----
     [Tooltip("혼잣말 뒤 오른쪽 위에 보여 줄 목표 안내. 비우면 띄우지 않는다.")]
-    public string objectiveLine = "이상현상을 찾아 탈출하세요.";
+    public string objectiveLine = "이상현상을 찾아 꿈에서 깨어나세요.";
     [Tooltip("혼잣말이 끝나고 목표 안내가 나타나기까지(초).")]
     public float objectiveDelay = 0.6f;
     [Tooltip("목표 안내가 나타나는 시간(초).")]
@@ -81,7 +81,7 @@ public class IntroMonologue : MonoBehaviour
         t.fontSize = objectiveFontSize; t.alignment = TextAnchor.UpperRight;
         t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
         t.raycastTarget = false; t.supportRichText = false;
-        t.text = objectiveLine;
+        t.text = Loc.T("hud.objective"); // 2026-11-30: 한/영(objectiveLine은 비우면 안내를 끄는 스위치로만 쓴다)
         // 2026-11-27 사용자 피드백: 시작 자리는 흰 벽이 많아 밝은 글자가 묻혔다 → 검은 글자, 그림자 없음
         var baseColor = new Color(0.06f, 0.06f, 0.07f, 1f);
 

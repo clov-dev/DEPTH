@@ -47,7 +47,28 @@ public class MenuController : MonoBehaviour
         canvas = CreateCanvas(transform);
         Refs = MenuUIFactory.Build((RectTransform)canvas.transform, mode);
         Wire();
+        Loc.Changed += Rebuild;
+    }
 
+    void OnDestroy() => Loc.Changed -= Rebuild;
+
+    /// <summary>언어가 바뀌면 메뉴 글자를 새 언어로 다시 만든다. 보이던 상태(메뉴·설정 열림)는 그대로.</summary>
+    void Rebuild()
+    {
+        bool visible = Refs.root.gameObject.activeSelf;
+        bool settings = settingsOpen;
+        Destroy(canvas.gameObject);
+        if (mode == MenuMode.Main) MenuBackgroundVideo.ReuseCurrentOnce = true;
+        canvas = CreateCanvas(transform);
+        Refs = MenuUIFactory.Build((RectTransform)canvas.transform, mode);
+        Wire();
+        if (mode == MenuMode.Main)
+        {
+            Refs.primaryButton.onClick.AddListener(MenuAudio.PlayStart); // 시작 소리(배경 소리는 그대로 이어진다)
+            Refs.continueButton.interactable = GameSave.Exists;
+        }
+        SetVisible(visible);
+        SetSettings(settings);
     }
 
     void Start()
@@ -133,7 +154,7 @@ public class MenuController : MonoBehaviour
     void SaveNow()
     {
         GameSave.SaveCurrent();
-        Refs.toast.text = "저장했습니다";
+        Refs.toast.text = Loc.T("pause.saved");
         toastHideAt = Time.unscaledTime + 2f;
     }
 
