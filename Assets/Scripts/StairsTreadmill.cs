@@ -10,6 +10,7 @@ using UnityEngine;
 ///    다시 앞을 보면 문이 코앞에 내려와 있다. 한 번만.
 /// 3) 아래 발판까지 내려오면 방과 플레이어를 함께 원래 자리로 되돌린다(보이는 장면은 그대로). 떨어져 다시 태어나면 방만 되돌린다.
 /// 계단은 방과 함께 옮기되, 위 발판 너머(zTop보다 앞)로 나가는 칸은 숨기고 위 끝 빈자리는 미리 만든 덧칸(꺼 둔 렌더러)으로 채운다.
+/// 방을 뒤로 되돌린 동안에는 뒤쪽 벽 너머로 들어오는 천사 방(<see cref="hideWhileBack"/>)을 숨긴다(2026-11-30, 되돌리기를 다시 켜며).
 /// 걷는 면(경사 콜라이더)과 계단 밑판은 늘 "옮긴 아래 끝 ~ 고정된 위 끝"을 잇게 다시 맞춘다. PlayerController는 고치지 않는다.
 /// </summary>
 public class StairsTreadmill : MonoBehaviour
@@ -44,6 +45,11 @@ public class StairsTreadmill : MonoBehaviour
     public float jumpToZ = -164.5f;
     [Tooltip("방 기준 z가 이보다 뒤(+Z)면 아래 발판 = 처음 상태로 되돌린다.")]
     public float resetZ = -149.6f;
+    [Tooltip("방을 뒤로 되돌린 동안(shift < 0) 숨길 렌더러. 뒤쪽 벽이 뒤로 물러나면 그 사이로 천사 방 출구 통로가 들어와 보이므로 숨긴다.")]
+    public Renderer[] hideWhileBack = new Renderer[0];
+    [Tooltip("플레이어가 이 z(월드)보다 앞(-Z) = 마지막 수영장에 들어가고 그 문이 닫히면(leaveSeal 켜짐) 방만 원래 자리로 되돌린다. 엔딩 테이프가 지나온 방을 다시 비출 때 원래 모습이게.")]
+    public float leaveZ = -178f;
+    public GameObject leaveSeal;
 
     const float MaxStep = 0.5f; // 한 프레임에 이보다 많이 움직이면 걸음이 아니라 순간이동
 
@@ -55,6 +61,8 @@ public class StairsTreadmill : MonoBehaviour
     float shift;      // 방을 계단 방향(-Z)으로 옮긴 거리(m). 음수 = 뒤로
     float tried;
     bool done;
+    bool hiddenBack;
+    readonly System.Collections.Generic.List<Renderer> hiddenByMe = new System.Collections.Generic.List<Renderer>();
 
     Vector3 Along(float s) => new Vector3(0f, slope * s, -s);
 
@@ -78,6 +86,11 @@ public class StairsTreadmill : MonoBehaviour
 
         var p = player.position;
         if ((p - last).magnitude > MaxStep) { if (shift != 0f) SetShift(0f); done = false; tried = 0f; last = p; return; } // 순간이동(방 옮기기·다시 태어나기)
+        if (shift != 0f && p.z < leaveZ && (leaveSeal == null || leaveSeal.activeInHierarchy))
+        {
+            SetShift(0f);                                      // 문이 닫혀 계단 방이 안 보인다: 방만 되돌린다
+            done = false; tried = 0f; last = p; return;
+        }
         var rel = p - Along(shift);                            // 방 기준 위치
         if (rel.z > resetZ)
         {
@@ -117,6 +130,7 @@ public class StairsTreadmill : MonoBehaviour
         shift = s;
         for (int i = 0; i < movers.Length && i < bases.Length; i++) if (movers[i] != null) movers[i].position = bases[i] + Along(s);
         foreach (var r in steps) if (r != null) r.enabled = r.transform.position.z > zTop;
+        HideBehind(s < -0.01f);
         if (ramp != null)
         {
             Span(ramp.transform, rampBottom + Along(s), rampTop, rampDrop, out float len);
@@ -126,6 +140,23 @@ public class StairsTreadmill : MonoBehaviour
         {
             Span(stringer, stringerBottom + Along(s), stringerTop, stringerDrop, out float l2);
             stringer.localScale = new Vector3(stringerWidth, stringerThickness, l2 + 0.3f);
+        }
+    }
+
+    // 뒤로 되돌린 동안만 숨긴다. 원래 꺼져 있던 렌더러(다른 기믹이 끈 것)는 건드리지 않고, 내가 끈 것만 다시 켠다.
+    void HideBehind(bool hide)
+    {
+        if (hide == hiddenBack) return;
+        hiddenBack = hide;
+        if (hide)
+        {
+            hiddenByMe.Clear();
+            foreach (var r in hideWhileBack) if (r != null && r.enabled) { r.enabled = false; hiddenByMe.Add(r); }
+        }
+        else
+        {
+            foreach (var r in hiddenByMe) if (r != null) r.enabled = true;
+            hiddenByMe.Clear();
         }
     }
 
