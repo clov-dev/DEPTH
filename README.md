@@ -1,117 +1,92 @@
-# DEPTH 5m
+<p align="center"><img src="production/release/itch/page/banner.png" alt="DEPTH" width="100%"></p>
 
-> 수영장 복도에서 이상현상을 찾아내고, 5m 깊이에서 수면(SURFACE)까지 올라가는 1인칭 서브틀 호러 탈출 게임
+<p align="center"><b><a href="https://clov04.itch.io/depth">▶ Play on itch.io / itch.io에서 받기</a></b></p>
 
-![대표 화면](docs/cover.jpg)
-
-Unity 게임 프로토타입 (2차 평가 제출작) · 제작: 우진
+First-person exploration horror. Find what's strange in an endless dream of pools, and wake up.
 
 ---
 
-## 게임 소개
+<a name="english"></a>
+<img src="production/release/itch/page/h0_en.png" alt="About" width="100%">
 
-플레이어는 타일로 둘러싸인 **40m 길이의 수영장 복도** 한쪽 끝(뒷문)에서 시작합니다.
-복도를 끝까지 걸어가며 **평소와 다른 점(이상현상)** 이 있는지 살펴보고, 그 판단에 따라 문을 선택합니다.
+🌐 **English** / [한국어](#한국어)
 
-| 상황 | 올바른 선택 |
-| --- | --- |
-| 이상현상이 **없다** | 앞쪽 문으로 계속 전진 |
-| 이상현상이 **있다** | 뒤로 돌아가 뒷문으로 되돌아가기 |
+DEPTH is a first-person exploration horror game. You walk through an endless pool in a dream.
+Every room hides something strange. Find it to go on to the next room.
 
-- 맞히면 벽의 **수심 표지판이 1m씩 줄어듭니다.** (5m → 0m)
-- 5라운드 연속으로 맞히면 **SURFACE (탈출 성공)**
-- 틀리면 **수심이 5m로 초기화**되고 **정신력 램프가 1개 꺼집니다.** (총 3개)
-- 램프가 모두 꺼지면 **DROWNED (게임 오버)**
+<img src="production/release/itch/page/g_pool.gif" alt="Pool" width="100%">
 
-UI를 화면에 따로 띄우지 않고, 수심 표지판과 정신력 램프를 **게임 세계 안에** 배치해 몰입감을 높였습니다.
+<img src="production/release/itch/page/h1_en.png" alt="Features" width="100%">
+
+🔍 **Look around** — Search every corner. A closed path will open.<br>
+👁 **Keep looking** — Found something strange? Don't look away. Something will react.<br>
+🚪 **Room after room** — It starts at a pool. Every room has a different space, light and sound.
+
+<img src="production/release/itch/page/g_corridor.gif" alt="Corridor" width="100%">
+
+<img src="production/release/itch/page/h2_en.png" alt="Save" width="100%">
+
+Press ESC and choose **"Save"** to save the room you are in.
+Choose **"Resume"** in the main menu to keep playing from there.
+
+<img src="production/release/itch/page/h3_en.png" alt="Controls" width="100%">
+
+| Key | Action |
+|---|---|
+| W A S D | Move |
+| Mouse | Look |
+| Shift | Run |
+| ESC | Pause · Save |
+
+<img src="production/release/itch/page/h4_en.png" alt="How to play" width="100%">
+
+Unzip the file and run **DEPTH.exe**. Windows 64-bit only.
+Sound is important in this game. Headphones are recommended.
+
+<img src="production/release/itch/page/h5_en.png" alt="Deeper" width="100%">
+
+Each room takes you deeper. Can you wake up this time?
+
+<img src="production/release/itch/page/g_city.gif" alt="City" width="100%">
 
 ---
 
-## 실행 방법
+## 한국어
 
-1. 이 저장소의 **[Releases v1.0](https://github.com/rhdnwls31-arch/PoolRooms_Eval01/releases/tag/v1.0)** 에서 빌드 zip 파일을 받습니다.
-2. 압축을 풀고 `PoolRooms_Eval02.exe` 를 실행합니다. (Windows PC)
-3. 플레이 영상도 같은 Releases 페이지에 올려 두었습니다.
+<img src="production/release/itch/page/h0.png" alt="소개" width="100%">
 
-## 조작법
+🌐 [English](#english) / **한국어**
+
+DEPTH는 끝없이 이어지는 수영장 꿈속을 걷는 1인칭 탐험 호러 게임이에요. 방마다 어딘가 이상한 점이 숨어 있고, 그걸 찾아야 다음 방으로 넘어갈 수 있어요.
+
+<img src="production/release/itch/page/h1.png" alt="특징" width="100%">
+
+🔍 **둘러보기** — 공간을 꼼꼼히 둘러보면 막혀 있던 길이 열려요.<br>
+👁 **오래 바라보기** — 이상한 점을 찾았다면 눈을 떼지 말고 바라보세요. 무언가 반응해요.<br>
+🚪 **이어지는 방들** — 수영장에서 시작해 방마다 다른 공간, 다른 빛, 다른 소리가 기다려요.
+
+<img src="production/release/itch/page/h2.png" alt="저장" width="100%">
+
+ESC 메뉴의 **"저장하기"**로 지금 있는 방을 저장하고, 메인 메뉴 **"이어하기"**로 이어서 해요.
+
+<img src="production/release/itch/page/h3.png" alt="조작" width="100%">
 
 | 키 | 동작 |
-| --- | --- |
-| `W` `A` `S` `D` | 이동 |
-| 마우스 | 시점 회전 |
-| `Shift` | 달리기 |
-| `ESC` | 일시정지 / 재개 |
-| `R` | 결과 화면에서 다시 시작 |
+|---|---|
+| W A S D | 이동 |
+| 마우스 | 시점 |
+| Shift | 달리기 |
+| ESC | 일시정지 · 저장 |
+
+<img src="production/release/itch/page/h4.png" alt="실행 방법" width="100%">
+
+압축을 풀고 **DEPTH.exe**를 실행해요. Windows 64비트 전용이에요.
+소리가 중요한 게임이라 헤드폰을 권장해요.
+
+<img src="production/release/itch/page/h5.png" alt="더 깊이" width="100%">
+
+방을 하나씩 지날수록 더 깊이 내려가요. 이번엔 깨어날 수 있을까요?
 
 ---
 
-## 이상현상 8종
-
-1. 마네킹이 몸을 돌려 플레이어를 쳐다봄
-2. 마네킹이 한 개 더 나타남
-3. 마네킹의 머리만 돌아감
-4. 천장 조명이 붉게 변함
-5. 형광등이 깜빡임
-6. 플라밍고 튜브의 위치가 바뀜
-7. 라디오의 위치가 바뀜
-8. 바닥에 물이 차오름
-
-규칙 요약
-- 첫 라운드는 **항상 정상** 상태로 시작합니다. (기준이 되는 모습을 먼저 보여 줌)
-- 정상이 2번 연속 나오면 다음 라운드는 **반드시 이상현상**이 나옵니다.
-- 같은 이상현상이 연속으로 나오지 않습니다.
-
-| | |
-| --- | --- |
-| ![마네킹](docs/mannequin1.jpg) | ![물 차오름](docs/water.jpg) |
-| ![붉은 조명](docs/red.jpg) | ![탈출 성공](docs/surface.jpg) |
-
----
-
-## 프로젝트 구조
-
-```
-Assets/
-├─ Scenes/Scene_Game.unity        게임 씬 (복도, 플레이어, 소품, 후처리)
-├─ Scripts/
-│   ├─ PlayerController.cs        1인칭 이동 · 시점 · 달리기
-│   ├─ CorridorTrigger.cs         앞/뒤 문 도착 감지
-│   ├─ GameManager.cs             라운드 · 수심 · 정신력 · 승패 · 화면 전환
-│   ├─ AnomalyManager.cs          이상현상 8종 선택과 적용
-│   ├─ MannequinTracker.cs        마네킹이 플레이어를 바라보는 동작
-│   ├─ ScreenFader.cs             페이드 인/아웃
-│   └─ PauseMenu.cs               ESC 일시정지
-├─ Materials/Env/                 벽 · 바닥 · 문 · 물 등 머티리얼
-├─ Textures/Env/                  수영장 타일 텍스처
-└─ Settings/Horror_PostFX.asset   후처리 (모션블러, 비네팅 등)
-```
-
-### 스크립트가 하는 일
-
-- **GameManager** : 한 라운드를 시작하고, 플레이어가 복도 끝에 닿으면 정답 여부를 판정합니다. 정답이면 수심 표지판을 줄이고, 오답이면 수심을 되돌리고 정신력 램프를 끕니다. 정신력이 줄어들수록 화면 가장자리가 어두워집니다.
-- **AnomalyManager** : 라운드마다 이상현상을 하나 고르고(직전과 같은 종류는 제외), 라운드가 끝나면 모두 원래 상태로 되돌립니다.
-- **MannequinTracker** : 마네킹의 몸 전체 또는 머리 뼈만 플레이어 쪽으로 부드럽게 돌립니다.
-
----
-
-## 사용 기술
-
-- Unity 6.6 (6000.6.0f1) · Universal Render Pipeline (URP)
-- 새 Input System, CharacterController
-- URP Volume 후처리 (Motion Blur, Vignette, Film Grain, Chromatic Aberration, Color Adjustments, Bloom)
-- 코루틴을 이용한 페이드 및 화면 전환
-- C#
-
-사운드는 이번 프로토타입 범위에 포함하지 않았습니다.
-
-## 에셋 출처
-
-- 마네킹 · 플라밍고 튜브 · 라디오 등 소품 : 1차 평가에서 직접 제작한 3D 에셋 (Blender 모델링 → FBX)
-- 복도 구조, 머티리얼, 후처리 설정, 스크립트 : 2차 평가에서 제작
-- 개발 과정에서 AI(Claude)의 도움을 받았으며, 요청 내용과 오류 해결 기록은 포트폴리오 PDF에 정리했습니다.
-
-## 개선하고 싶은 점
-
-- 사운드(발소리, 환경음, 이상현상 효과음) 추가
-- 이상현상 종류와 복도 변화 늘리기
-- 스테이지 여러 개, 난이도 변화
+<sub>Unity 6 (6000.6.0f1) · HDRP · C# — made by Clov</sub>
