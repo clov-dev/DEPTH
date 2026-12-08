@@ -1,4 +1,4 @@
-<p align="center"><img src="production/release/itch/page/banner.png" alt="DEPTH" width="100%"></p>
+<p align="center"><img src="production/release/itch/page/cover.jpg" alt="DEPTH" width="630"></p>
 
 <p align="center"><b><a href="https://clov04.itch.io/depth">▶ Play on itch.io / itch.io에서 받기</a></b></p>
 
